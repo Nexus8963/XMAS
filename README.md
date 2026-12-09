@@ -2,74 +2,74 @@
 
 ![Silent Night — 3D Christmas Demo](screenshot.png)
 
-En 100% AI-genereret og procedurel 3D juledemo / demoscene-præsentation skrevet i **C++17** uden eksterne 3D-modeller, teksturer eller lydfiler — al geometri, belysning, skrifttype, animation og musik genereres direkte i kode.
+A 100% AI-generated, procedural 3D Christmas demo / demoscene presentation written in **C++17** with no external 3D models, textures, or audio files — all geometry, lighting, fonts, animation, and music are generated directly in code.
 
 ---
 
-## Indhold i mappen
+## Folder Contents
 
 ```text
 XMAS/
 ├── Linux/
-│   └── xmas_demo          # Færdigbygget Linux-binær (Vulkan + X11 + PulseAudio/PipeWire)
+│   └── xmas_demo          # Prebuilt Linux binary (Vulkan + X11 + PulseAudio/PipeWire)
 ├── Windows/
-│   └── xmas_demo.exe      # Færdigbygget Windows-binær (DirectX 12 + Win32 + winmm)
-├── src/                   # Komplet kildekode, shaders og byggefiler (CMake + Visual Studio)
-├── screenshot.png         # Skærmbillede fra demoen
+│   └── xmas_demo.exe      # Prebuilt Windows binary (DirectX 12 + Win32 + winmm)
+├── src/                   # Complete source code, shaders, and build files (CMake + Visual Studio)
+├── screenshot.png         # Screenshot from the demo
 └── README.md
 ```
 
 ---
 
-## Hvad indeholder demoen?
+## What's Inside the Demo?
 
-- **To native grafik-backends**:
-  - **Linux**: Native **Vulkan** (4x MSAA, X11, PulseAudio/PipeWire-lyd).
-  - **Windows**: Native **DirectX 12** (DXGI Flip-Discard, Win32, winmm-lyd).
-- **Gylden 3D julekarrusel på et brostenstorv**:
-  - Roterende karrusel med snoede messingstænger, lyskæde, guld-stjerne på toppen, gaver, lille juletræ, **Julemanden i sin kane** og **3 rensdyr** (inkl. Rudolf med lysende rød næse).
-  - Omgivet af nordiske træhuse med plankebeklædning, varme oplyste vinduer, røg fra skorstenen på huset til venstre, gadelygter og en tæt vinterskov i flere lag bag husene.
-- **Liv på torvet**:
-  - Børn der går rundt og kaster snebolde efter hinanden, voksne på gåtur, en julebod med **varm kakao og honningkagemænd**, to der sidder på bænken og drikker rygende varm kakao — samt **Emil**, der pynter juletræet ved siden af huset til venstre.
-- **Historie-synkroniseret julestjerne på himlen**:
-  - Den klare stjerne på nattehimlen følger historien *"The Little Star in the Snow"* i scrolleren: den dæmpes, falder som et stjerneskud ned bag skoven, er væk fra himlen mens den lille stjerne gløder i skovbrynet og lyser klarere for hver god gerning, stiger op på himlen igen, får stjernehimlen til at stråle og giver et sidste funklende blink.
-- **3D krystal-snefnug & sne-dækket bundscroller**:
-  - 4 forskellige slebne 3D-snefnug-krystaller der daler tæt forbi kameraet og i dybden.
-  - Klassisk sinus-scroller i bunden med retro-font, snelag og istapper (understøtter også danske tegn `Æ`, `Ø`, `Å`).
-- **Indbygget realtids-musik (Chiptune → Goa Trance / Techno)**:
-  - Starter som 8-bit chiptune-version af *"Silent Night"* og skifter dynamisk over i en energisk Goa Trance/Techno-sektion med tung kick/sub-bas, acid-bas, supersaw-lead og synkroniserede lys-, kamera- og karrusel-effekter låst direkte til lyduret.
+- **Two native graphics backends**:
+  - **Linux**: Native **Vulkan** (4x MSAA, X11, PulseAudio/PipeWire audio).
+  - **Windows**: Native **DirectX 12** (DXGI Flip-Discard, Win32, winmm audio).
+- **Golden 3D Christmas carousel on a cobblestone square**:
+  - Rotating carousel with twisted brass poles, string lights, a golden star on top, presents, a small Christmas tree, **Santa Claus in his sleigh**, and **3 reindeer** (including Rudolph with a glowing red nose).
+  - Surrounded by Nordic wooden houses with plank siding, warm lit windows, smoke rising from the chimney on the left house, street lamps, and a dense multi-layered winter forest behind the houses.
+- **Life on the square**:
+  - Children walking around throwing snowballs at each other, adults out for a stroll, a Christmas stall serving **hot cocoa and gingerbread men**, two people sitting on the bench drinking steaming hot cocoa — plus **Emil** decorating the Christmas tree next to the house on the left.
+- **Story-synchronized Christmas star in the sky**:
+  - The bright star in the night sky follows the story *"The Little Star in the Snow"* in the scroller: it dims, falls as a shooting star behind the forest, disappears from the sky while the little star glows at the forest edge and shines brighter with every good deed, rises back into the sky, makes the starry sky radiate, and gives one final sparkling twinkle.
+- **3D crystal snowflakes & snow-covered bottom scroller**:
+  - 4 different faceted 3D snowflake crystals drifting close past the camera and in depth.
+  - Classic sine scroller at the bottom with a retro font, snow layer, and icicles (also supports Danish characters `Æ`, `Ø`, `Å`).
+- **Built-in real-time music (Chiptune → Goa Trance / Techno)**:
+  - Starts as an 8-bit chiptune rendition of *"Silent Night"* and dynamically transitions into an energetic Goa Trance/Techno section with heavy kick/sub-bass, acid bass, supersaw lead, and synchronized lighting, camera, and carousel effects locked directly to the audio clock.
 
 ---
 
-## Kør de færdige programmer
+## Running the Prebuilt Binaries
 
 **Linux:**
 ```bash
 ./Linux/xmas_demo
 ```
-*(Kræver en Vulkan-kompatibel GPU/driver samt X11 og PulseAudio eller PipeWire.)*
+*(Requires a Vulkan-compatible GPU/driver as well as X11 and PulseAudio or PipeWire.)*
 
 **Windows:**
-Dobbeltklik på `Windows\xmas_demo.exe` (eller kør den fra terminal/PowerShell).  
-*(Kræver Windows 10/11 med DirectX 12-kompatibel GPU.)*
+Double-click `Windows\xmas_demo.exe` (or run it from a terminal/PowerShell).  
+*(Requires Windows 10/11 with a DirectX 12-compatible GPU.)*
 
 ---
 
-## Byg selv fra kildekoden (`src/`)
+## Building from Source (`src/`)
 
-Hele kildekoden i `src/` er selvstændig og indeholder allerede forhåndsindlejrede shaders (`shaders/spv/shaders_spv.hpp` til Vulkan og `shaders/hlsl/shaders_hlsl.hpp` til DirectX 12).
+The entire source tree in `src/` is self-contained and already includes pre-embedded shaders (`shaders/spv/shaders_spv.hpp` for Vulkan and `shaders/hlsl/shaders_hlsl.hpp` for DirectX 12).
 
-### 1. Byg på Linux (Vulkan + CMake)
+### 1. Build on Linux (Vulkan + CMake)
 
-**Forudsætninger:**
-- C++17-kompiler (`g++` eller `clang++`)
+**Prerequisites:**
+- C++17 compiler (`g++` or `clang++`)
 - `cmake` (3.16+)
-- Vulkan- og X11-udviklingspakker (samt evt. `libpulse0` til lyd ved kørsel):
+- Vulkan and X11 development packages (plus `libpulse0` for runtime audio):
   - **Ubuntu / Debian**: `sudo apt install build-essential cmake libvulkan-dev libx11-dev libpulse0`
   - **Fedora**: `sudo dnf install gcc-c++ cmake vulkan-loader-devel libX11-devel pulseaudio-libs`
   - **Arch Linux**: `sudo pacman -S base-devel cmake vulkan-headers vulkan-icd-loader libx11 libpulse`
 
-**Byggekommandoer:**
+**Build commands:**
 ```bash
 cd src
 cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -77,7 +77,7 @@ cmake --build build -j
 ./build/xmas_demo
 ```
 
-*(Valgfrit)* Hvis du ændrer GLSL-shaderne i `src/shaders/glsl/`, skal SPIR-V-headeren opdateres før byg (kræver `glslangValidator` eller `glslc`):
+*(Optional)* If you modify the GLSL shaders in `src/shaders/glsl/`, regenerate the SPIR-V header before building (requires `glslangValidator` or `glslc`):
 ```bash
 cd src
 python3 tools/embed_spv.py
@@ -85,28 +85,28 @@ python3 tools/embed_spv.py
 
 ---
 
-### 2. Byg på Windows (DirectX 12 + Visual Studio / CMake)
+### 2. Build on Windows (DirectX 12 + Visual Studio / CMake)
 
-**Forudsætninger:**
-- **Visual Studio 2026** (eller Visual Studio 2022 med CMake/opdateret Platform Toolset) med workloaden **Desktop development with C++** og **Windows 10/11 SDK**.
-- Ingen eksterne biblioteker (som vcpkg eller `d3dx12.h`) er nødvendige.
+**Prerequisites:**
+- **Visual Studio 2026** (or Visual Studio 2022 with CMake / updated Platform Toolset) with the **Desktop development with C++** workload and the **Windows 10/11 SDK**.
+- No external libraries (such as vcpkg or `d3dx12.h`) are required.
 
-**Metode A — Direkte i Visual Studio 2026 (nemmest):**
-1. Åbn `src\xmas_demo.slnx` (eller den klassiske `src\xmas_demo.sln`) i Visual Studio 2026.
-2. Vælg konfigurationen **`Release`** og platformen **`x64`**.
-3. Tryk **`F5`** (eller **`Ctrl+F5`**) for at bygge og køre.  
-   Den færdige `.exe` ligger i `src\build-vs\x64\Release\xmas_demo.exe`.
+**Method A — Directly in Visual Studio 2026 (easiest):**
+1. Open `src\xmas_demo.slnx` (or the classic `src\xmas_demo.sln`) in Visual Studio 2026.
+2. Select the **`Release`** configuration and **`x64`** platform.
+3. Press **`F5`** (or **`Ctrl+F5`**) to build and run.  
+   The compiled `.exe` is placed in `src\build-vs\x64\Release\xmas_demo.exe`.
 
-**Metode B — Via CMake i PowerShell / Developer Command Prompt:**
+**Method B — Via CMake in PowerShell / Developer Command Prompt:**
 ```powershell
 cd src
 cmake -B build-win -G "Visual Studio 18 2026" -A x64
 cmake --build build-win --config Release
 .\build-win\Release\xmas_demo.exe
 ```
-*(Bruger du Visual Studio 2022, erstattes generatoren blot med `-G "Visual Studio 17 2022"`, eller du kan åbne `src\` direkte som CMake-mappe i Visual Studio via `CMakePresets.json`.)*
+*(If you use Visual Studio 2022, simply replace the generator with `-G "Visual Studio 17 2022"`, or open `src\` directly as a CMake folder in Visual Studio via `CMakePresets.json`.)*
 
-*(Valgfrit)* Hvis du ændrer HLSL-shaderne i `src/shaders/hlsl/`, opdateres den indlejrede header med:
+*(Optional)* If you modify the HLSL shaders in `src/shaders/hlsl/`, update the embedded header with:
 ```powershell
 cd src
 python tools/embed_hlsl.py
@@ -114,25 +114,25 @@ python tools/embed_hlsl.py
 
 ---
 
-## Tilpas scroller-teksten
+## Customizing the Scroller Text
 
-- Åbn `src/include/config.hpp` og redigér `SCROLLER_TEXT` (understøtter linjeskift, anførselstegn samt danske bogstaver `Æ`, `Ø`, `Å`), og byg derefter projektet igen.
-- Eller afprøv egen tekst direkte uden genkompilering:
+- Open `src/include/config.hpp` and edit `SCROLLER_TEXT` (supports line breaks, quotation marks, and Danish characters `Æ`, `Ø`, `Å`), then rebuild the project.
+- Or try custom text directly without recompiling:
   ```bash
-  ./Linux/xmas_demo --text "   *** GLÆDELIG JUL TIL ALLE! ***   "
+  ./Linux/xmas_demo --text "   *** MERRY CHRISTMAS TO EVERYONE! ***   "
   ```
 
 ---
 
-## Tastaturgenveje & kommandolinje-flag
+## Keyboard Shortcuts & Command-Line Flags
 
-| Genvej / Flag | Funktion |
+| Shortcut / Flag | Function |
 | --- | --- |
-| `ESC` eller `Q` | Afslut demoen |
-| `F` eller `F11` | Fuldskærm til/fra |
-| `SPACE` | Pause / genoptag animation og musik |
-| `--no-audio` | Kør uden lyd |
-| `--width 1920 --height 1080` | Sæt vinduesopløsning |
-| `--text "..."` | Overskriv scroller-teksten midlertidigt |
-| `--export-wav silent_night.wav --seconds 64` | Eksportér den syntetiserede musik til en `.wav`-fil |
-| `--screenshot frame.ppm --time 4.0` | Render ét offscreen-billede ved angivet tidspunkt (Linux Vulkan) |
+| `ESC` or `Q` | Exit the demo |
+| `F` or `F11` | Toggle fullscreen |
+| `SPACE` | Pause / resume animation and music |
+| `--no-audio` | Run without audio |
+| `--width 1920 --height 1080` | Set window resolution |
+| `--text "..."` | Temporarily override the scroller text |
+| `--export-wav silent_night.wav --seconds 64` | Export the synthesized music to a `.wav` file |
+| `--screenshot frame.ppm --time 4.0` | Render a single offscreen frame at the specified timestamp (Linux Vulkan) |

@@ -1,0 +1,8 @@
+build/
+build-win/
+build-vs/
+.vs/
+.tools/
+*.ppm
+*.wav
+*.png
